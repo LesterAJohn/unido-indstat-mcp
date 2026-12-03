@@ -1,0 +1,20 @@
+{
+  "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+  "actorSpecification": 1,
+  "name": "unido-indstat-mcp-oauth-proxy",
+  "title": "OAuth MCP Proxy",
+  "description": "Proxy an HTTPS Model Context Protocol server through an Apify Server Actor.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "usesStandbyMode": true,
+  "environmentVariables": {
+    "MCP_PROXY_TOOL_BILLING": "{\"*\":\"tool-request\"}"
+  },
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "webServerMcpPath": "/mcp"
+}

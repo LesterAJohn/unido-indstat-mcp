@@ -1,0 +1,14 @@
+#!/bin/sh
+# Version-controlled pre-push check for unido-indstat-mcp.
+# Enable with: npm run hooks:install   (git config core.hooksPath .githooks)
+# Runs the required local inventory and test checks and blocks the push on failure.
+
+set -e
+
+echo "[pre-push] npm run inventory:check"
+npm run --silent inventory:check
+
+echo "[pre-push] npm test"
+npm test
+
+echo "[pre-push] all required checks passed"

@@ -1,0 +1,3037 @@
+{
+  "$schema": "unido-indstat-mcp/inventory/v1",
+  "mcpServerName": "unido-indstat-mcp",
+  "generatedFrom": [
+    {
+      "id": "frontend",
+      "file": "docs/unido-api-openapi.json",
+      "officialUrl": "https://stat.unido.org/portal/v3/api-docs/api",
+      "label": "UNIDO Statistics Portal frontend API",
+      "title": "UNIDO Statistics Portal SDMX 3.0 and Frontend APIs",
+      "version": "v1.0",
+      "servers": [
+        "https://stat.unido.org/portal"
+      ],
+      "sha256": "f307dc122102711fffa2180d83f77068d84b6d301b42af62d54c7cd0116ed8be"
+    },
+    {
+      "id": "sdmx",
+      "file": "docs/unido-sdmx-openapi.json",
+      "officialUrl": "https://stat.unido.org/portal/v3/api-docs/sdmx",
+      "label": "UNIDO SDMX 3.0 API",
+      "title": "UNIDO Statistics Portal SDMX 3.0 and Frontend APIs",
+      "version": "v1.0",
+      "servers": [
+        "https://stat.unido.org/portal"
+      ],
+      "sha256": "7bf3ea2645c6d07da6f8b6f6cd3159c04609fe55646bf164354123d2b4d6a998"
+    }
+  ],
+  "dedupeRule": "method + normalized path; first committed source wins",
+  "namingRules": [
+    "prefix unido_",
+    "literal path segments camelCase->snake_case",
+    "literal SDMX brand segment UNIDO skipped",
+    "parameter segments contribute by_<param_snake>; literal decorations inside parameter segments are ignored for naming",
+    "names longer than 64 characters deterministically fall back to the literal-only segment name"
+  ],
+  "duplicatesDropped": [],
+  "counts": {
+    "total": 49,
+    "readOnly": 47,
+    "mutating": 2,
+    "implemented": 49,
+    "excluded": 0
+  },
+  "operations": [
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/cip/cipScore/{code}/{year}",
+      "operationId": "getCipScore",
+      "tags": [
+        "CIP"
+      ],
+      "summary": "",
+      "toolName": "unido_cip_cip_score_by_code_by_year",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [
+          {
+            "name": "code",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          },
+          {
+            "name": "year",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/cip/cipScores",
+      "operationId": "getCipScores",
+      "tags": [
+        "CIP"
+      ],
+      "summary": "",
+      "toolName": "unido_cip_cip_scores",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": [
+          {
+            "name": "code",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "description": ""
+          },
+          {
+            "name": "year",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ]
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/cip/countries",
+      "operationId": "getCountries",
+      "tags": [
+        "CIP"
+      ],
+      "summary": "",
+      "toolName": "unido_cip_countries",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/cip/data/{countryCode}",
+      "operationId": "getCipHierarchy",
+      "tags": [
+        "CIP"
+      ],
+      "summary": "",
+      "toolName": "unido_cip_data_by_country_code",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [
+          {
+            "name": "countryCode",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/cip/default",
+      "operationId": "getDefault",
+      "tags": [
+        "CIP"
+      ],
+      "summary": "",
+      "toolName": "unido_cip_default",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/cip/hierarchy",
+      "operationId": "getCipHierarchy",
+      "tags": [
+        "CIP"
+      ],
+      "summary": "",
+      "toolName": "unido_cip_hierarchy",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/countryProfile/{countryCode}",
+      "operationId": "getCountryProfile",
+      "tags": [
+        "Country Profile"
+      ],
+      "summary": "",
+      "toolName": "unido_country_profile_by_country_code",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [
+          {
+            "name": "countryCode",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/countryProfile/compareTo",
+      "operationId": "getCompareToData",
+      "tags": [
+        "Country Profile"
+      ],
+      "summary": "",
+      "toolName": "unido_country_profile_compare_to",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": [
+          {
+            "name": "codes",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "description": ""
+          }
+        ]
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/countryProfile/countries",
+      "operationId": "getCountries",
+      "tags": [
+        "Country Profile"
+      ],
+      "summary": "",
+      "toolName": "unido_country_profile_countries",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/countryProfile/default",
+      "operationId": "getDefaultCountryProfile",
+      "tags": [
+        "Country Profile"
+      ],
+      "summary": "",
+      "toolName": "unido_country_profile_default",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/countryProfile/economicGroups",
+      "operationId": "getEconomicGroups",
+      "tags": [
+        "Country Profile"
+      ],
+      "summary": "",
+      "toolName": "unido_country_profile_economic_groups",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": [
+          {
+            "name": "datasetId",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": ""
+          }
+        ]
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/countryProfile/incomeGroups",
+      "operationId": "getIncomeGroups",
+      "tags": [
+        "Country Profile"
+      ],
+      "summary": "",
+      "toolName": "unido_country_profile_income_groups",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": [
+          {
+            "name": "datasetId",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": ""
+          }
+        ]
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/countryProfile/regions",
+      "operationId": "getRegions",
+      "tags": [
+        "Country Profile"
+      ],
+      "summary": "",
+      "toolName": "unido_country_profile_regions",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": [
+          {
+            "name": "datasetId",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": ""
+          }
+        ]
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/countryProfile/unidoGroups",
+      "operationId": "getUnidoGroups",
+      "tags": [
+        "Country Profile"
+      ],
+      "summary": "",
+      "toolName": "unido_country_profile_unido_groups",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": [
+          {
+            "name": "datasetId",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": ""
+          }
+        ]
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/dataset/download/{fileName}",
+      "operationId": "downloadFile",
+      "tags": [
+        "Database Browser"
+      ],
+      "summary": "",
+      "toolName": "unido_dataset_download_by_file_name",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [
+          {
+            "name": "fileName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/dataset/download/check/{fileName}",
+      "operationId": "checkFile",
+      "tags": [
+        "Database Browser"
+      ],
+      "summary": "",
+      "toolName": "unido_dataset_download_check_by_file_name",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [
+          {
+            "name": "fileName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "POST",
+      "path": "/dataset/download/csv/prepare",
+      "operationId": "prepareCsvFile",
+      "tags": [
+        "Database Browser"
+      ],
+      "summary": "",
+      "toolName": "unido_dataset_download_csv_prepare",
+      "classification": "mutating",
+      "classificationReason": "Creates a server-side CSV export artifact for later download.",
+      "requiresAuthorizationKey": true,
+      "idempotent": false,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": {
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "datasetId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "countryCodes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "countryGroupsCodes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "variableCodes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "activityCodes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "periods": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "valueCurrency": {
+              "type": "string",
+              "enum": [
+                "NA",
+                "USD"
+              ]
+            },
+            "includeMetadata": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "datasetId"
+          ],
+          "x-ref-name": "ExportDataCsvCriteria"
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "POST",
+      "path": "/dataset/download/xls/prepare",
+      "operationId": "prepareXlsFile",
+      "tags": [
+        "Database Browser"
+      ],
+      "summary": "",
+      "toolName": "unido_dataset_download_xls_prepare",
+      "classification": "mutating",
+      "classificationReason": "Creates a server-side XLS export artifact for later download.",
+      "requiresAuthorizationKey": true,
+      "idempotent": false,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": {
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "datasetId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "countryCodes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "countryGroupsCodes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "variableCodes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "activityCodes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "periods": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "valueCurrency": {
+              "type": "string",
+              "enum": [
+                "NA",
+                "USD"
+              ]
+            },
+            "includeMetadata": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "datasetId"
+          ],
+          "x-ref-name": "ExportDataXlsCriteria"
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "POST",
+      "path": "/dataset/getCipData",
+      "operationId": "getCipData",
+      "tags": [
+        "Database Browser"
+      ],
+      "summary": "",
+      "toolName": "unido_dataset_get_cip_data",
+      "classification": "read-only",
+      "classificationReason": "CIP data query submitted via POST body; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": {
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "year": {
+              "type": "string"
+            },
+            "fullPrecision": {
+              "type": "boolean"
+            }
+          },
+          "x-ref-name": "CipDataCriteria"
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/dataset/getCountryMetadata/{datasetId}/{countryCode}",
+      "operationId": "getCountryMetadata",
+      "tags": [
+        "Database Browser"
+      ],
+      "summary": "",
+      "toolName": "unido_dataset_get_country_metadata_by_dataset_id_by_country_code",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [
+          {
+            "name": "datasetId",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": ""
+          },
+          {
+            "name": "countryCode",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "POST",
+      "path": "/dataset/getData",
+      "operationId": "getData",
+      "tags": [
+        "Database Browser"
+      ],
+      "summary": "",
+      "toolName": "unido_dataset_get_data",
+      "classification": "read-only",
+      "classificationReason": "Data query submitted via POST body; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": {
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "datasetId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "countryCode": {
+              "type": "string"
+            },
+            "variableCode": {
+              "type": "string"
+            },
+            "activityCodes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "periods": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "fullPrecision": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "countryCode",
+            "datasetId",
+            "variableCode"
+          ],
+          "x-ref-name": "DataCriteria"
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/dataset/getDataset/{type}",
+      "operationId": "getDatasetNoRevision",
+      "tags": [
+        "Database Browser"
+      ],
+      "summary": "",
+      "toolName": "unido_dataset_get_dataset_by_type",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [
+          {
+            "name": "type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/dataset/getDataset/{type}/{revision}",
+      "operationId": "getDataset",
+      "tags": [
+        "Database Browser"
+      ],
+      "summary": "",
+      "toolName": "unido_dataset_get_dataset_by_type_by_revision",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [
+          {
+            "name": "type",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          },
+          {
+            "name": "revision",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "description": ""
+          }
+        ],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "POST",
+      "path": "/dataset/getDataWithoutActivities",
+      "operationId": "getDataWithoutActivities",
+      "tags": [
+        "Database Browser"
+      ],
+      "summary": "",
+      "toolName": "unido_dataset_get_data_without_activities",
+      "classification": "read-only",
+      "classificationReason": "Data query submitted via POST body; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": {
+        "required": true,
+        "contentType": "application/json",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "datasetId": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "countryCode": {
+              "type": "string"
+            },
+            "variableCodes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "periods": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "fullPrecision": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "countryCode",
+            "datasetId"
+          ],
+          "x-ref-name": "DataWithoutActivitiesCriteria"
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/dataset/getVariableMetadata/{datasetId}/{countryCode}/{variableCode}",
+      "operationId": "getVariableMetadata",
+      "tags": [
+        "Database Browser"
+      ],
+      "summary": "",
+      "toolName": "unido_dataset_get_variable_metadata",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [
+          {
+            "name": "datasetId",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": ""
+          },
+          {
+            "name": "countryCode",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          },
+          {
+            "name": "variableCode",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/latestTrends/countries",
+      "operationId": "getCountries",
+      "tags": [
+        "Latest Trends"
+      ],
+      "summary": "",
+      "toolName": "unido_latest_trends_countries",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/latestTrends/countryProfile/{countryCode}",
+      "operationId": "getLatestTrends",
+      "tags": [
+        "Latest Trends"
+      ],
+      "summary": "",
+      "toolName": "unido_latest_trends_country_profile_by_country_code",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [
+          {
+            "name": "countryCode",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/latestTrends/countryProfile/default",
+      "operationId": "getLatestTrendsDefault",
+      "tags": [
+        "Latest Trends"
+      ],
+      "summary": "",
+      "toolName": "unido_latest_trends_country_profile_default",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/latestTrends/economicGroups",
+      "operationId": "getEconomicGroups",
+      "tags": [
+        "Latest Trends"
+      ],
+      "summary": "",
+      "toolName": "unido_latest_trends_economic_groups",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/latestTrends/getData/{countryCode}",
+      "operationId": "getData",
+      "tags": [
+        "Latest Trends"
+      ],
+      "summary": "",
+      "toolName": "unido_latest_trends_get_data_by_country_code",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [
+          {
+            "name": "countryCode",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/latestTrends/incomeGroups",
+      "operationId": "getIncomeGroups",
+      "tags": [
+        "Latest Trends"
+      ],
+      "summary": "",
+      "toolName": "unido_latest_trends_income_groups",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/latestTrends/regions",
+      "operationId": "getRegions",
+      "tags": [
+        "Latest Trends"
+      ],
+      "summary": "",
+      "toolName": "unido_latest_trends_regions",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/latestTrends/unidoGroups",
+      "operationId": "getUnidoGroups",
+      "tags": [
+        "Latest Trends"
+      ],
+      "summary": "",
+      "toolName": "unido_latest_trends_unido_groups",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/sdg/{countryCode}",
+      "operationId": "getCountryProfile",
+      "tags": [
+        "SDG"
+      ],
+      "summary": "",
+      "toolName": "unido_sdg_by_country_code",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [
+          {
+            "name": "countryCode",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/sdg/compareTo",
+      "operationId": "getCompareToData",
+      "tags": [
+        "SDG"
+      ],
+      "summary": "",
+      "toolName": "unido_sdg_compare_to",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": [
+          {
+            "name": "codes",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "description": ""
+          }
+        ]
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/sdg/countries",
+      "operationId": "getCountries",
+      "tags": [
+        "SDG"
+      ],
+      "summary": "",
+      "toolName": "unido_sdg_countries",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/sdg/default",
+      "operationId": "getDefaultCountryProfile",
+      "tags": [
+        "SDG"
+      ],
+      "summary": "",
+      "toolName": "unido_sdg_default",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/sdg/economicGroups",
+      "operationId": "getEconomicGroups",
+      "tags": [
+        "SDG"
+      ],
+      "summary": "",
+      "toolName": "unido_sdg_economic_groups",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/sdg/incomeGroups",
+      "operationId": "getIncomeGroups",
+      "tags": [
+        "SDG"
+      ],
+      "summary": "",
+      "toolName": "unido_sdg_income_groups",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/sdg/regions",
+      "operationId": "getRegions",
+      "tags": [
+        "SDG"
+      ],
+      "summary": "",
+      "toolName": "unido_sdg_regions",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/sdg/sdgRadarScores/{code}",
+      "operationId": "getSdgRadar",
+      "tags": [
+        "SDG"
+      ],
+      "summary": "",
+      "toolName": "unido_sdg_sdg_radar_scores_by_code",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [
+          {
+            "name": "code",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/sdg/sdgScore/{code}/{year}",
+      "operationId": "getSdgScore",
+      "tags": [
+        "SDG"
+      ],
+      "summary": "",
+      "toolName": "unido_sdg_sdg_score_by_code_by_year",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [
+          {
+            "name": "code",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          },
+          {
+            "name": "year",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/sdg/sdgScores",
+      "operationId": "getCipScores",
+      "tags": [
+        "SDG"
+      ],
+      "summary": "",
+      "toolName": "unido_sdg_sdg_scores",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": [
+          {
+            "name": "code",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "description": ""
+          },
+          {
+            "name": "year",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ]
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "frontend",
+      "method": "GET",
+      "path": "/sdg/unidoGroups",
+      "operationId": "getUnidoGroups",
+      "tags": [
+        "SDG"
+      ],
+      "summary": "",
+      "toolName": "unido_sdg_unido_groups",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "sdmx",
+      "method": "GET",
+      "path": "/sdmx/data/UNIDO/{flowId}/{version}/{key}",
+      "operationId": "getSdmxData",
+      "tags": [
+        "sdmx-rest"
+      ],
+      "summary": "Retrieve SDMX-compliant data from a single UNIDO database covering up to three countries",
+      "toolName": "unido_sdmx_data_by_flow_id_by_version_by_key",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [
+          {
+            "name": "flowId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          },
+          {
+            "name": "version",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          },
+          {
+            "name": "key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ],
+        "query": [
+          {
+            "name": "startPeriod",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          },
+          {
+            "name": "endPeriod",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          },
+          {
+            "name": "detail",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ]
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "application/vnd.sdmx.data+json;version=2.0.0"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "sdmx",
+      "method": "GET",
+      "path": "/sdmx/dataflow/UNIDO/{flowId}/{version}",
+      "operationId": "getDataflow",
+      "tags": [
+        "sdmx-rest"
+      ],
+      "summary": "Retrieve the SDMX dataflow (UNIDO catalog) of UNIDO databases",
+      "toolName": "unido_sdmx_dataflow_by_flow_id_by_version",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [
+          {
+            "name": "flowId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "As an example, flowId=INDSTAT_R4 or flowId=all"
+          },
+          {
+            "name": "version",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Always use \"latest\" or the current version \"1.0\"."
+          }
+        ],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "application/vnd.sdmx.dataflow+json;version=2.0.0"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "sdmx",
+      "method": "GET",
+      "path": "/sdmx/datastructure/UNIDO/{flowId}_STRUCTURE/{version}",
+      "operationId": "getStructure",
+      "tags": [
+        "sdmx-rest"
+      ],
+      "summary": "Retrieve the SDMX data structure of a single UNIDO database",
+      "toolName": "unido_sdmx_datastructure_by_flow_id_by_version",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [
+          {
+            "name": "flowId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Obtained under /dataflow"
+          },
+          {
+            "name": "version",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "application/vnd.sdmx.structure+json;version=2.0.0"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "sdmx",
+      "method": "GET",
+      "path": "/sdmx/metadata/UNIDO/{flowId}/{version}/{key}",
+      "operationId": "getSdmxMetadata",
+      "tags": [
+        "sdmx-rest"
+      ],
+      "summary": "Retrieve SDMX metadata for one UNIDO database and up to three countries",
+      "toolName": "unido_sdmx_metadata_by_flow_id_by_version_by_key",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [
+          {
+            "name": "flowId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          },
+          {
+            "name": "version",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          },
+          {
+            "name": "key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ],
+        "query": [
+          {
+            "name": "startPeriod",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          },
+          {
+            "name": "endPeriod",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          },
+          {
+            "name": "detail",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ]
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "application/vnd.sdmx.data+json;version=2.0.0"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    },
+    {
+      "source": "sdmx",
+      "method": "GET",
+      "path": "/sdmx/metadatastructure/UNIDO/{flowId}_STRUCTURE/{version}",
+      "operationId": "getMetadataStructure",
+      "tags": [
+        "sdmx-rest"
+      ],
+      "summary": "Retrieve the SDMX metadatastructure of one UNIDO database",
+      "toolName": "unido_sdmx_metadatastructure_by_flow_id_by_version",
+      "classification": "read-only",
+      "classificationReason": "GET retrieval of published statistics; no server-side state change.",
+      "requiresAuthorizationKey": false,
+      "idempotent": true,
+      "parameters": {
+        "path": [
+          {
+            "name": "flowId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          },
+          {
+            "name": "version",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": ""
+          }
+        ],
+        "query": []
+      },
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "OK",
+          "contentTypes": [
+            "application/vnd.sdmx.structure+json;version=2.0.0"
+          ]
+        },
+        "400": {
+          "description": "Business Error",
+          "contentTypes": [
+            "application/json"
+          ]
+        },
+        "401": {
+          "description": "Unauthorized",
+          "contentTypes": [
+            "*/*"
+          ]
+        },
+        "500": {
+          "description": "Internal Server Error",
+          "contentTypes": [
+            "*/*"
+          ]
+        }
+      },
+      "implemented": true,
+      "testFile": "tests/unido-tools.test.js"
+    }
+  ]
+}

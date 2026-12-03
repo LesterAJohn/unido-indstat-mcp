@@ -1,0 +1,8 @@
+{
+  "title": "OAuth MCP proxy",
+  "description": "This Server Actor is configured through environment variables. Connect an MCP client to its /mcp server URL.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {},
+  "required": []
+}

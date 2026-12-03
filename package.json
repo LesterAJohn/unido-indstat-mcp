@@ -1,0 +1,53 @@
+{
+  "name": "unido-indstat-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "description": "MCP server for the UNIDO Statistics Portal frontend and SDMX 3.0 APIs, built from the skeleton-mcp architecture",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "npm run start:stdio",
+    "start:stdio": "node src/index.js",
+    "start:http": "node src/http/index.js",
+    "start:both": "node src/start-both.js",
+    "start:agent-worker": "node src/agent/worker.js",
+    "vault:unseal-key": "node scripts/vault-unseal-key.js",
+    "vault:seed-http-token": "node scripts/vault-seed-http-token.js",
+    "vault:seed-oauth-token": "node scripts/vault-seed-oauth-token.js",
+    "vault:migrate-namespace": "node scripts/vault-migrate-namespace.js",
+    "test": "npm run test:packages && npm run test:app",
+    "test:app": "node --test $(find tests -type f -name '*.test.js' | sort)",
+    "test:packages": "npm run test --workspaces --if-present",
+    "inventory:generate": "node scripts/inventory-generate.js",
+    "inventory:check": "node scripts/inventory-check.js",
+    "hooks:install": "git config core.hooksPath .githooks"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fortisai/mcp-agent-runtime": "0.1.0",
+    "@fortisai/mcp-runtime": "0.1.0",
+    "@a2a-js/sdk": "^1.3.0",
+    "@langchain/core": "^1.3.5",
+    "@langchain/langgraph": "^1.7.2",
+    "@langchain/langgraph-checkpoint-postgres": "^1.1.2",
+    "@langchain/openai": "^1.8.2",
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "dotenv": "^18.0.9",
+    "node-vault": "^0.13.0",
+    "pg": "^8.23.1",
+    "pg-boss": "^12.38.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fortisai/mcp-conformance": "0.1.0",
+    "@modelcontextprotocol/client": "^2.4.0"
+  }
+}

@@ -1,0 +1,22 @@
+version: 1
+name: unido-indstat-mcp-oauth-proxy
+description: Proxy an external HTTPS MCP server with a publisher-managed OAuth token.
+runtime: container
+entry: src/index.js
+build:
+  dockerfile: Dockerfile
+startCommand:
+  type: http
+  command: node
+  args:
+    - src/index.js
+secrets:
+  - name: UPSTREAM_MCP_URL
+    required: true
+    description: Absolute HTTPS URL of the upstream MCP endpoint.
+  - name: UPSTREAM_OAUTH_TOKEN
+    required: true
+    description: OAuth bearer token sent only to the configured upstream MCP endpoint.
+  - name: UPSTREAM_PROXY_BOOTSTRAP_TOKEN
+    required: false
+    description: Shared secret matching the upstream MCP_HTTP_MCPIZE_PROXY_TOKEN.

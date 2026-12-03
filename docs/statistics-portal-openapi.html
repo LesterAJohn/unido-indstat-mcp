@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UNIDO Statistics API</title>
+    <link rel="stylesheet" type="text/css" href="./swagger-ui/swagger-ui.css" />
+    <link rel="stylesheet" type="text/css" href="./swagger-ui/index.css" />
+    <link rel="icon" type="image/png" href="./swagger-ui/favicon-32x32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="./swagger-ui/favicon-16x16.png" sizes="16x16" />
+    <style>
+        html {
+            box-sizing: border-box;
+            overflow: -moz-scrollbars-vertical;
+            overflow-y: scroll;
+        }
+        *, *:before, *:after {
+            box-sizing: inherit;
+        }
+        body {
+            margin: 0;
+            background: #fafafa;
+        }
+
+        /* Custom white top navigation bar */
+        .custom-top-bar {
+            position: fixed;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+            overflow: hidden;
+            background: #ffffff;
+            padding: 12px 20px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+            display: flex;
+            align-items: center;
+        }
+        .custom-top-bar .logo {
+            height: 32px;
+            margin-right: 12px;
+        }
+        .custom-top-bar .title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333333;
+            font-family: sans-serif;
+            flex: 1;
+        }
+        .custom-top-bar .group-select {
+            font-family: sans-serif;
+            cursor: pointer;
+            padding: 8px 32px 8px 12px;
+            outline: 0;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            background: #fafafa;
+            color: #3b4151;
+            font-size: 14px;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: linear-gradient(45deg, transparent 50%, #333 50%),
+                              linear-gradient(135deg, #333 50%, transparent 50%);
+            background-position: calc(100% - 12px) calc(1em - 2px),
+                                 calc(100% - 7px) calc(1em - 2px),
+                                 100% 0;
+            background-size: 5px 5px, 5px 5px, 3em 3em;
+            background-repeat: no-repeat;
+        }
+
+        #swagger-ui {
+            margin-top: 56px;
+        }
+
+        /* Hide Swagger's default dark top bar */
+        .swagger-ui .topbar {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="custom-top-bar">
+        <img class="logo" src="./logo.svg" alt="UNIDO" />
+        <select class="group-select" id="group-selector"
+                onchange="switchGroup(this.value)">
+            <option value="api">Api</option>
+            <option value="sdmx">Sdmx</option>
+        </select>
+    </div>
+
+    <div id="swagger-ui"></div>
+
+    <script src="./swagger-ui/swagger-ui-bundle.js" charset="UTF-8"> </script>
+    <script src="./swagger-ui/swagger-ui-standalone-preset.js" charset="UTF-8"> </script>
+    <script>
+        function getQueryParam(name) {
+            var urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        function switchGroup(group) {
+            var primaryName = group.charAt(0).toUpperCase() + group.slice(1);
+            window.location.href = window.location.pathname
+                + '?urls.primaryName=' + primaryName;
+        }
+
+        function loadSwaggerUI() {
+            var basePath = window.location.pathname.replace(/\/api-docs\.html$/, '');
+            var apiDocsApi = basePath + '/v3/api-docs/api';
+            var apiDocsSdmx = basePath + '/v3/api-docs/sdmx';
+
+            var primaryName = getQueryParam('urls.primaryName') || 'Api';
+
+            var urls = [
+                {url: apiDocsApi, name: 'Api'},
+                {url: apiDocsSdmx, name: 'Sdmx'}
+            ];
+
+            window.ui = SwaggerUIBundle({
+                urls: urls,
+                'urls.primaryName': primaryName,
+                dom_id: '#swagger-ui',
+                deepLinking: true,
+                docExpansion: 'none',
+                presets: [
+                    SwaggerUIBundle.presets.apis,
+                    SwaggerUIStandalonePreset
+                ],
+                layout: 'StandaloneLayout'
+            });
+
+            var selector = document.getElementById('group-selector');
+            selector.value = primaryName === 'Sdmx' ? 'sdmx' : 'api';
+        }
+
+        window.onload = loadSwaggerUI;
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "@fortisai/mcp-conformance",
+  "version": "0.1.0",
+  "description": "Reusable package-contract assertions for FortisAI MCP repositories",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

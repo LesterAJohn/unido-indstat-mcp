@@ -1,0 +1,157 @@
+name: Inventory and Tests
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    name: Generate Inventory
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run inventory generation (offline, from committed docs/)
+        run: npm run inventory:generate
+
+      - name: Enforce committed inventory outputs
+        shell: bash
+        run: |
+          if ! git diff --quiet; then
+            echo "Inventory generation produced tracked file changes."
+            echo "Commit the generated inventory updates, then re-run CI."
+            git status --short
+            git diff --name-only
+            exit 1
+          fi
+
+      - name: Check inventory structure and coverage
+        run: npm run inventory:check
+
+      - name: Create repository inventory snapshot artifact
+        shell: bash
+        run: |
+          {
+            echo "Repository inventory generated on $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            echo
+            find . \
+              -path './.git' -prune -o \
+              -path './node_modules' -prune -o \
+              -type f -print
+          } | sed 's|^./||' | sort > "$RUNNER_TEMP/repository-inventory.txt"
+
+      - name: Upload repository inventory artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: repository-inventory
+          path: ${{ runner.temp }}/repository-inventory.txt
+          if-no-files-found: error
+
+  tests:
+    name: Enforce Tests
+    runs-on: ubuntu-latest
+    needs: inventory
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run test suite
+        run: npm test
+
+  integration:
+    name: Postgres/Vault Integration Tests
+    runs-on: ubuntu-latest
+    needs: inventory
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: mcp_test
+          POSTGRES_USER: mcp_test
+          POSTGRES_PASSWORD: mcp_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U mcp_test -d mcp_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+      vault:
+        image: hashicorp/vault:1.17
+        env:
+          VAULT_DEV_ROOT_TOKEN_ID: ci-root-token
+          VAULT_DEV_LISTEN_ADDRESS: 0.0.0.0:8200
+        ports:
+          - 8200:8200
+        options: >-
+          --cap-add IPC_LOCK
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify required services are reachable
+        shell: bash
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8200/v1/sys/health >/dev/null; then
+              vault_ok=1
+              break
+            fi
+            sleep 2
+          done
+          [ "${vault_ok:-0}" = "1" ] || { echo "Vault test service unavailable"; exit 1; }
+          PGPASSWORD=mcp_test psql -h 127.0.0.1 -U mcp_test -d mcp_test -c 'select 1' >/dev/null || {
+            echo "Postgres test service unavailable"; exit 1;
+          }
+
+      - name: Run suite with disposable Postgres/Vault integration tests
+        env:
+          MCP_AGENT_TEST_DATABASE_URL: postgres://mcp_test:mcp_test@127.0.0.1:5432/mcp_test
+          VAULT_ADDR: http://127.0.0.1:8200
+          VAULT_TOKEN: ci-root-token
+        shell: bash
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee test-output.log
+          SKIPPED=$(sed -n 's/.*skipped \([0-9][0-9]*\).*/\1/p' test-output.log | sort -u | tr '\n' ' ')
+          echo "skipped counts per suite: ${SKIPPED:-none}"
+          if echo "$SKIPPED" | grep -q '[1-9]'; then
+            echo "Required integration tests were skipped despite available services."
+            exit 1
+          fi

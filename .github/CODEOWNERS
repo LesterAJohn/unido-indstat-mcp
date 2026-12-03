@@ -1,0 +1,12 @@
+# Default owner for everything in the repository.
+* @LesterAJohn
+
+# Security-critical paths require explicit owner review.
+/src/auth/ @LesterAJohn
+/src/http/ @LesterAJohn
+/src/services/vault.js @LesterAJohn
+/src/services/security.js @LesterAJohn
+/packages/ @LesterAJohn
+
+# Automation consumed by downstream generated repositories.
+/.github/ @LesterAJohn

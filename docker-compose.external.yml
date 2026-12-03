@@ -1,0 +1,114 @@
+services:
+  mcp-http:
+    image: node:24.22.2
+    container_name: unido-indstat-mcp-http
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+    working_dir: /app
+    environment:
+      MCP_SERVER_NAME: ${MCP_SERVER_NAME:-unido-indstat-mcp}
+      APP_NAME: ${APP_NAME:-skeleton}
+      POSTGRES_HOST: ${POSTGRES_HOST:?set POSTGRES_HOST for external Postgres}
+      POSTGRES_PORT: ${POSTGRES_PORT:?set POSTGRES_PORT for external Postgres}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB for external Postgres}
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER for external Postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD for external Postgres}
+      PGBOSS_ENABLED: ${PGBOSS_ENABLED:-true}
+      PGBOSS_CONNECTION_STRING: ${PGBOSS_CONNECTION_STRING:-}
+      PGBOSS_SUPERVISE: ${PGBOSS_SUPERVISE:-false}
+      MCP_ADMIN_AUTH_KEY: ${MCP_ADMIN_AUTH_KEY:-}
+      MCP_AUTHZ_MODE: ${MCP_AUTHZ_MODE:-auto}
+      MCP_HTTP_OAUTH2_PROVIDERS: ${MCP_HTTP_OAUTH2_PROVIDERS:-}
+      VAULT_ADDR: ${VAULT_ADDR:?set VAULT_ADDR for external Vault}
+      VAULT_TOKEN: ${VAULT_TOKEN:?set VAULT_TOKEN for external Vault}
+      VAULT_AGENT_ENABLED: "${VAULT_AGENT_ENABLED:-false}"
+      VAULT_AGENT_AUTH_MODE: "${VAULT_AGENT_AUTH_MODE:-file}"
+      VAULT_AGENT_TOKEN_FILE_PATH: ${VAULT_AGENT_TOKEN_FILE_PATH:-/tmp/vault-agent-token}
+      VAULT_AGENT_LISTENER_ENABLED: "${VAULT_AGENT_LISTENER_ENABLED:-true}"
+      VAULT_AGENT_LISTENER_ADDR: ${VAULT_AGENT_LISTENER_ADDR:-http://127.0.0.1:8100}
+      VAULT_KV_MOUNT: secret
+      MCP_SERVER_VERSION: 0.1.0
+      MCP_AGENT_WORKER_ENABLED: "true"
+      MCP_AGENT_MAX_GOAL_BYTES: ${MCP_AGENT_MAX_GOAL_BYTES:-16000}
+      MCP_AGENT_SCHEDULE_RECONCILE_MS: ${MCP_AGENT_SCHEDULE_RECONCILE_MS:-30000}
+      MCP_AGENT_SCHEDULE_RETENTION_DAYS: ${MCP_AGENT_SCHEDULE_RETENTION_DAYS:-90}
+      MCP_AGENT_MAX_TASK_RUN_TIME_MS: ${MCP_AGENT_MAX_TASK_RUN_TIME_MS:-120000}
+      MCP_A2A_PATH: ${MCP_A2A_PATH:-/a2a}
+      MCP_A2A_CARD_PATH: ${MCP_A2A_CARD_PATH:-/.well-known/agent-card.json}
+      MCP_A2A_PUBLIC_URL: ${MCP_A2A_PUBLIC_URL:-}
+      MCP_ALLOW_SENSITIVE_OUTPUT: "false"
+      MCP_CONFIG_DEFAULT_USER_ID: default
+      MCP_TOKEN_ROTATION_DEFAULT_INTERVAL_MS: 86400000
+      MCP_TOKEN_ROTATION_USER_INTERVAL_CONFIG_KEY: token.rotation.intervalMs
+      MCP_VAULT_AGENT_AUTH_MODE_CONFIG_KEY: vault.agent.auth.mode
+      MCP_VAULT_AGENT_TOKEN_FILE_PATH_CONFIG_KEY: vault.agent.tokenFilePath
+      MCP_VAULT_AGENT_LISTENER_ADDR_CONFIG_KEY: vault.agent.listener.addr
+      MCP_TRANSPORT_MODE: http
+      MCP_HTTP_HOST: 0.0.0.0
+      MCP_HTTP_PORT: 3000
+      MCP_HTTP_PATH: /mcp
+      MCP_HTTP_HEALTH_PATH: /healthz
+      MCP_HTTP_AUTH_MODE: ${MCP_HTTP_AUTH_MODE:-token}
+      MCP_HTTP_TOKEN_SOURCE: vault
+      MCP_HTTP_AUTH_TOKENS: replace-me-token
+      MCP_HTTP_TRUST_PROXY: "false"
+      MCP_HTTP_MAX_BODY_BYTES: 1048576
+      MCP_HTTP_RATE_LIMIT_WINDOW_MS: 60000
+      MCP_HTTP_RATE_LIMIT_MAX_REQUESTS: 60
+      # Native TLS termination (optional). Set MCP_HTTP_TLS_ENABLED=true and mount
+      # the cert/key into the container, e.g. add `./certs:/app/certs:ro` to volumes
+      # and point the paths at /app/certs/server.crt and /app/certs/server.key.
+      MCP_HTTP_TLS_ENABLED: "${MCP_HTTP_TLS_ENABLED:-false}"
+      MCP_HTTP_TLS_CERT_PATH: ${MCP_HTTP_TLS_CERT_PATH:-}
+      MCP_HTTP_TLS_KEY_PATH: ${MCP_HTTP_TLS_KEY_PATH:-}
+      MCP_HTTP_TLS_KEY_PASSPHRASE: ${MCP_HTTP_TLS_KEY_PASSPHRASE:-}
+      MCP_HTTP_TLS_MIN_VERSION: ${MCP_HTTP_TLS_MIN_VERSION:-TLSv1.2}
+    command: sh -c "npm ci && npm run start:http"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./:/app
+
+  mcp-agent-worker:
+    image: node:24.22.2
+    container_name: unido-indstat-mcp-agent-worker
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+    working_dir: /app
+    environment:
+      MCP_SERVER_NAME: ${MCP_SERVER_NAME:-unido-indstat-mcp}
+      APP_NAME: ${APP_NAME:-skeleton}
+      MCP_SERVER_VERSION: 0.1.0
+      MCP_AGENT_WORKER_ENABLED: "true"
+      MCP_ADMIN_AUTH_KEY: ${MCP_ADMIN_AUTH_KEY:-}
+      MCP_AUTHZ_MODE: ${MCP_AUTHZ_MODE:-auto}
+      MCP_HTTP_AUTH_MODE: ${MCP_HTTP_AUTH_MODE:-token}
+      MCP_HTTP_OAUTH2_PROVIDERS: ${MCP_HTTP_OAUTH2_PROVIDERS:-}
+      MCP_AGENT_MAX_GOAL_BYTES: ${MCP_AGENT_MAX_GOAL_BYTES:-16000}
+      MCP_AGENT_MAX_TASK_RUN_TIME_MS: ${MCP_AGENT_MAX_TASK_RUN_TIME_MS:-120000}
+      MCP_AGENT_SCHEDULE_RECONCILE_MS: ${MCP_AGENT_SCHEDULE_RECONCILE_MS:-30000}
+      MCP_AGENT_SCHEDULE_RETENTION_DAYS: ${MCP_AGENT_SCHEDULE_RETENTION_DAYS:-90}
+      POSTGRES_HOST: ${POSTGRES_HOST:?set POSTGRES_HOST for external Postgres}
+      POSTGRES_PORT: ${POSTGRES_PORT:?set POSTGRES_PORT for external Postgres}
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB for external Postgres}
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER for external Postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD for external Postgres}
+      PGBOSS_ENABLED: ${PGBOSS_ENABLED:-true}
+      PGBOSS_CONNECTION_STRING: ${PGBOSS_CONNECTION_STRING:-}
+      PGBOSS_SUPERVISE: "true"
+      VAULT_ADDR: ${VAULT_ADDR:?set VAULT_ADDR for external Vault}
+      VAULT_TOKEN: ${VAULT_TOKEN:?set VAULT_TOKEN for external Vault}
+      VAULT_AGENT_ENABLED: "${VAULT_AGENT_ENABLED:-false}"
+      VAULT_AGENT_AUTH_MODE: "${VAULT_AGENT_AUTH_MODE:-file}"
+      VAULT_AGENT_TOKEN_FILE_PATH: ${VAULT_AGENT_TOKEN_FILE_PATH:-/tmp/vault-agent-token}
+      VAULT_AGENT_LISTENER_ENABLED: "${VAULT_AGENT_LISTENER_ENABLED:-true}"
+      VAULT_AGENT_LISTENER_ADDR: ${VAULT_AGENT_LISTENER_ADDR:-http://127.0.0.1:8100}
+      VAULT_KV_MOUNT: ${VAULT_KV_MOUNT:-secret}
+      UNIDO_API_BASE_URL: ${UNIDO_API_BASE_URL:-https://stat.unido.org/portal}
+    command: sh -c "npm ci && npm run start:agent-worker"
+    volumes:
+      - ./:/app

@@ -1,0 +1,6 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "OAuth MCP proxy output",
+  "description": "The proxy responds directly through its MCP HTTP interface and does not create dataset output.",
+  "properties": {}
+}

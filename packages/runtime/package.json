@@ -1,0 +1,24 @@
+{
+  "name": "@fortisai/mcp-runtime",
+  "version": "0.1.0",
+  "description": "Reusable identity, namespace, and redaction primitives demonstrated by the skeleton-mcp reference application",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./auth-context": "./src/auth-context.js",
+    "./namespace": "./src/namespace.js",
+    "./scope": "./src/scope.js",
+    "./security": "./src/security.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}
