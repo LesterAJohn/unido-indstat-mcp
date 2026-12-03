@@ -151,7 +151,7 @@ export class ConfigStore {
             : available.has("user_id")
               ? `COALESCE(NULLIF(trim(user_id), ''), 'default')`
               : `'default'`;
-          const updatedAt = available.has("updated_at") ? "updated_at" : "NOW()";
+          const updatedAt = available.has("updated_at") ? "COALESCE(updated_at, NOW())" : "NOW()";
           await client.query(`
             INSERT INTO ${n.configTable} (tenant_id, principal_type, principal_id, user_id, key, value, updated_at)
             SELECT ${tenant}, ${principalType}, ${principalId}, ${principalId}, key, value, ${updatedAt}
