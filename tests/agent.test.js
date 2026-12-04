@@ -143,6 +143,19 @@ test("inference endpoint safety rejects non-loopback private IP addresses", asyn
   await assert.rejects(assertSafeInferenceUrl("https://[::ffff:7f00:1]/v1"), /private IP address/);
 });
 
+test("inference endpoint safety permits only explicitly trusted private inference hosts", async () => {
+  const previous = process.env.MCP_AGENT_PRIVATE_INFERENCE_HOSTS;
+  process.env.MCP_AGENT_PRIVATE_INFERENCE_HOSTS = "fortisai-llama-server-secondary.fortisai.local";
+  try {
+    const url = await assertSafeInferenceUrl("http://fortisai-llama-server-secondary.fortisai.local:8012/v1");
+    assert.equal(url.hostname, "fortisai-llama-server-secondary.fortisai.local");
+    assert.throws(() => validateInferenceUrl("http://untrusted.fortisai.local:8012/v1"), /not permitted|HTTPS/);
+  } finally {
+    if (previous === undefined) delete process.env.MCP_AGENT_PRIVATE_INFERENCE_HOSTS;
+    else process.env.MCP_AGENT_PRIVATE_INFERENCE_HOSTS = previous;
+  }
+});
+
 test("tool registry validates inputs and enforces capability authorization", async () => {
   let executions = 0;
   const registry = new ToolRegistry({ adminAuthKey: "admin" });
