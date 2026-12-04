@@ -5,6 +5,21 @@ import { redactText } from "../services/security.js";
 const SECRET_KEY = /(api.?key|access.?token|refresh.?token|password|secret|private.?key|credential(?!ref))/i;
 const MAX_INSTRUCTIONS_LENGTH = 20_000;
 
+function normalizeInferenceHostname(hostname) {
+  return String(hostname).trim().toLowerCase().replaceAll("[", "").replaceAll("]", "");
+}
+
+function trustedPrivateInferenceHosts() {
+  return new Set(String(process.env.MCP_AGENT_PRIVATE_INFERENCE_HOSTS ?? "")
+    .split(",")
+    .map(normalizeInferenceHostname)
+    .filter(Boolean));
+}
+
+function isTrustedPrivateInferenceHost(hostname) {
+  return trustedPrivateInferenceHosts().has(normalizeInferenceHostname(hostname));
+}
+
 function badRequest(message) {
   return Object.assign(new Error(message), { status: 400 });
 }
@@ -70,13 +85,14 @@ export function validateInferenceUrl(baseUrl) {
     throw badRequest("inference.baseUrl must be an absolute URL");
   }
   const localHost = ["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname.toLowerCase());
-  if (url.protocol !== "https:" && !(url.protocol === "http:" && localHost)) {
-    throw badRequest("inference.baseUrl must use HTTPS (HTTP is allowed only for loopback development)");
+  const trustedPrivateHost = isTrustedPrivateInferenceHost(url.hostname);
+  if (url.protocol !== "https:" && !(url.protocol === "http:" && (localHost || trustedPrivateHost))) {
+    throw badRequest("inference.baseUrl must use HTTPS (HTTP is allowed only for loopback or an explicitly trusted private host)");
   }
   if (url.username || url.password || url.search || url.hash) {
     throw badRequest("inference.baseUrl must not include credentials, query parameters, or a fragment");
   }
-  if (url.hostname.endsWith(".local") || url.hostname === "metadata.google.internal") {
+  if ((url.hostname.endsWith(".local") && !trustedPrivateHost) || url.hostname === "metadata.google.internal") {
     throw badRequest("inference.baseUrl hostname is not permitted");
   }
   url.pathname = url.pathname.replace(/\/+$/, "");
@@ -85,6 +101,7 @@ export function validateInferenceUrl(baseUrl) {
 
 export async function assertSafeInferenceUrl(baseUrl) {
   const url = validateInferenceUrl(baseUrl);
+  if (isTrustedPrivateInferenceHost(url.hostname)) return url;
   const hostname = url.hostname.replace(/^\[|\]$/g, "");
   const localHost = ["localhost", "127.0.0.1", "::1"].includes(hostname.toLowerCase());
   if (!localHost && !net.isIP(hostname)) {
